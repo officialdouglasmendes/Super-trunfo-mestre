@@ -1,0 +1,173 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+/*
+ ============================================================================
+ Desafio Final Super Trunfo - Comparação com 2 Atributos e Menu Dinâmico
+ ============================================================================
+ Projeto final que integra menus com switch, lógica de comparação com if-else,
+ e permite ao jogador escolher dois atributos para a batalha. O vencedor é
+ decidido pela soma dos valores dos atributos escolhidos.
+ ============================================================================
+*/
+int main() {
+    // --- Dados das Cartas (Hard-coded) ---
+    char nomePais1[] = "Brasil";
+    int populacao1 = 215300000;
+    float area1 = 8516000.0;
+    float pib1 = 1609.0;
+    int pontosTuristicos1 = 350;
+
+    char nomePais2[] = "Japão";
+    int populacao2 = 125700000;
+    float area2 = 377975.0;
+    float pib2 = 5065.0;
+    int pontosTuristicos2 = 450;
+
+    // --- Atributos Calculados ---
+    float densidade1 = (float)populacao1 / area1;
+    float densidade2 = (float)populacao2 / area2;
+
+    // --- Variáveis para a Lógica do Jogo ---
+    int escolha1, escolha2;
+    float valorAttr1_Carta1, valorAttr1_Carta2;
+    float valorAttr2_Carta1, valorAttr2_Carta2;
+    float somaCarta1, somaCarta2;
+    
+    // Vetor pra guardar os nomes dos atributos e facilitar a exibição
+    char *nomesAtributos[] = {"", "População", "Área", "PIB", "Pontos Turísticos", "Densidade Demográfica"};
+
+    // =================================================================
+    // ETAPA 1: ESCOLHA DO PRIMEIRO ATRIBUTO
+    // =================================================================
+    printf("===========================================\n");
+    printf("    SUPER TRUNFO - BATALHA FINAL     \n");
+    printf("===========================================\n\n");
+    printf("Países na disputa: %s vs. %s\n\n", nomePais1, nomePais2);
+    
+    printf("--- Escolha o PRIMEIRO atributo para a batalha ---\n");
+    printf("1. População\n");
+    printf("2. Área (km²)\n");
+    printf("3. PIB (em bilhões de USD)\n");
+    printf("4. Número de Pontos Turísticos\n");
+    printf("5. Densidade Demográfica\n\n");
+    
+    printf("Digite sua opção (1-5): ");
+    scanf("%d", &escolha1);
+
+    // Switch para pegar os valores do primeiro atributo escolhido
+    switch (escolha1) {
+        case 1:
+            valorAttr1_Carta1 = (float)populacao1;
+            valorAttr1_Carta2 = (float)populacao2;
+            break;
+        case 2:
+            valorAttr1_Carta1 = area1;
+            valorAttr1_Carta2 = area2;
+            break;
+        case 3:
+            valorAttr1_Carta1 = pib1;
+            valorAttr1_Carta2 = pib2;
+            break;
+        case 4:
+            valorAttr1_Carta1 = (float)pontosTuristicos1;
+            valorAttr1_Carta2 = (float)pontosTuristicos2;
+            break;
+        case 5:
+            // A "pegadinha": pra densidade, usamos o INVERSO na soma.
+            // Assim, uma densidade menor resulta num valor maior pra somar.
+            valorAttr1_Carta1 = 1.0 / densidade1;
+            valorAttr1_Carta2 = 1.0 / densidade2;
+            break;
+        default:
+            printf("\nErro: Opção inválida! Fim de jogo.\n");
+            return 1; // Encerra o programa com um código de erro
+    }
+
+    // =================================================================
+    // ETAPA 2: ESCOLHA DO SEGUNDO ATRIBUTO (MENU DINÂMICO)
+    // =================================================================
+    printf("\n--- Escolha o SEGUNDO atributo (diferente do primeiro) ---\n");
+    
+    // A lógica do menu "dinâmico": só imprime a opção se ela não foi a primeira escolhida.
+    if (escolha1 != 1) printf("1. População\n");
+    if (escolha1 != 2) printf("2. Área (km²)\n");
+    if (escolha1 != 3) printf("3. PIB (em bilhões de USD)\n");
+    if (escolha1 != 4) printf("4. Número de Pontos Turísticos\n");
+    if (escolha1 != 5) printf("5. Densidade Demográfica\n");
+    
+    printf("\nDigite sua opção: ");
+    scanf("%d", &escolha2);
+
+    // Validação pra ver se o usuário não escolheu o mesmo atributo duas vezes
+    if (escolha1 == escolha2) {
+        printf("\nErro: Você escolheu o mesmo atributo duas vezes! Fim de jogo.\n");
+        return 1;
+    }
+
+    // Switch para pegar os valores do segundo atributo
+    switch (escolha2) {
+        case 1:
+            valorAttr2_Carta1 = (float)populacao1;
+            valorAttr2_Carta2 = (float)populacao2;
+            break;
+        case 2:
+            valorAttr2_Carta1 = area1;
+            valorAttr2_Carta2 = area2;
+            break;
+        case 3:
+            valorAttr2_Carta1 = pib1;
+            valorAttr2_Carta2 = pib2;
+            break;
+        case 4:
+            valorAttr2_Carta1 = (float)pontosTuristicos1;
+            valorAttr2_Carta2 = (float)pontosTuristicos2;
+            break;
+        case 5:
+            valorAttr2_Carta1 = 1.0 / densidade1;
+            valorAttr2_Carta2 = 1.0 / densidade2;
+            break;
+        default:
+            printf("\nErro: Opção inválida! Fim de jogo.\n");
+            return 1;
+    }
+
+    // =================================================================
+    // ETAPA 3: SOMA E COMPARAÇÃO FINAL
+    // =================================================================
+    
+    // Soma dos valores dos atributos para cada carta
+    somaCarta1 = valorAttr1_Carta1 + valorAttr2_Carta1;
+    somaCarta2 = valorAttr1_Carta2 + valorAttr2_Carta2;
+
+    printf("\n\n===========================================\n");
+    printf("           RESULTADO FINAL DA RODADA         \n");
+    printf("===========================================\n\n");
+    
+    printf("Atributos escolhidos: %s e %s\n\n", nomesAtributos[escolha1], nomesAtributos[escolha2]);
+    
+    // Exibindo os valores para clareza
+    printf("--- Carta 1: %s ---\n", nomePais1);
+    printf("Valor do Atributo 1 (%s): %.2f\n", nomesAtributos[escolha1], valorAttr1_Carta1);
+    printf("Valor do Atributo 2 (%s): %.2f\n", nomesAtributos[escolha2], valorAttr2_Carta1);
+    printf("SOMA TOTAL: %.2f\n\n", somaCarta1);
+
+    printf("--- Carta 2: %s ---\n", nomePais2);
+    printf("Valor do Atributo 1 (%s): %.2f\n", nomesAtributos[escolha1], valorAttr1_Carta2);
+    printf("Valor do Atributo 2 (%s): %.2f\n", nomesAtributos[escolha2], valorAttr2_Carta2);
+    printf("SOMA TOTAL: %.2f\n\n", somaCarta2);
+
+    printf("-------------------------------------------\n");
+    
+    // Lógica final de vitória baseada na maior soma
+    if (somaCarta1 > somaCarta2) {
+        printf("🏆 VENCEDOR DA RODADA: %s!\n", nomePais1);
+    } else if (somaCarta2 > somaCarta1) {
+        printf("🏆 VENCEDOR DA RODADA: %s!\n", nomePais2);
+    } else {
+        printf("⚖️ RESULTADO DA RODADA: EMPATE!\n");
+    }
+    printf("-------------------------------------------\n");
+
+    return 0;
+}
